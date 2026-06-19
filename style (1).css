@@ -1,0 +1,541 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root{
+    --bg:#0a0e12;
+    --surface:#121821;
+    --surface-alt:#1a222c;
+    --border:#2a3540;
+    --text:#dce6ec;
+    --text-muted:#7c8a93;
+
+    --teal:#3fb8af;
+    --amber:#f0a500;
+    --green:#3ddc84;
+    --red:#ff5c5c;
+    --blue:#5b8def;
+
+    --font-display:'Oswald', 'Arial Narrow', sans-serif;
+    --font-body:'IBM Plex Sans', Arial, sans-serif;
+    --font-mono:'JetBrains Mono', 'Courier New', monospace;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* BODY */
+body{
+    background-color:var(--bg);
+    background-image:
+        linear-gradient(rgba(63,184,175,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(63,184,175,0.025) 1px, transparent 1px);
+    background-size:34px 34px;
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.7;
+}
+
+/* HEADER */
+header{
+    background:var(--surface);
+    border-bottom:2px solid var(--teal);
+    box-shadow:0 1px 18px rgba(63,184,175,0.25);
+    text-align:center;
+    padding:34px 20px 28px;
+    position:relative;
+}
+
+header::before{
+    content:"SITE STATUS: OPERATIONAL \2014 DATABASE TERMINAL";
+    display:block;
+    font-family:var(--font-mono);
+    font-size:0.7rem;
+    letter-spacing:3px;
+    color:var(--teal);
+    text-transform:uppercase;
+    margin-bottom:16px;
+    opacity:0.8;
+}
+
+header h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    color:var(--text);
+    font-size:2.7rem;
+    margin-bottom:8px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+header p{
+    color:var(--text-muted);
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+/* NAVIGATION - control panel tab strip */
+nav{
+    background:var(--bg);
+    padding:14px 15px;
+    text-align:center;
+    border-bottom:1px solid var(--border);
+}
+
+nav a{
+    display:inline-block;
+    color:var(--text-muted);
+    text-decoration:none;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    padding:10px 20px;
+    margin:0 4px;
+    border:1px solid var(--border);
+    border-radius:3px;
+    background:var(--surface);
+    transition:0.2s;
+}
+
+nav a:hover{
+    color:var(--bg);
+    background:var(--teal);
+    border-color:var(--teal);
+    box-shadow:0 0 12px rgba(63,184,175,0.5);
+}
+
+/* MAIN CONTENT */
+main{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+}
+
+/* INTRO SECTION */
+.intro{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.intro h2{
+    font-family:var(--font-display);
+    font-weight:600;
+    color:var(--text);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:10px;
+    font-size:1.6rem;
+}
+
+.intro p{
+    color:var(--text-muted);
+}
+
+/* SCP GRID */
+.scp-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:24px;
+}
+
+/* SCP CARD - containment unit panel */
+.scp-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:24px 22px;
+    position:relative;
+    transition:0.25s ease;
+    overflow:hidden;
+}
+
+.scp-card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:3px;
+    background:var(--teal);
+    opacity:0.6;
+    transition:0.25s ease;
+}
+
+.scp-card:hover{
+    transform:translateY(-5px);
+    border-color:var(--teal);
+    box-shadow:0 10px 28px rgba(0,0,0,0.45), 0 0 0 1px rgba(63,184,175,0.15);
+}
+
+.scp-card:hover::before{
+    opacity:1;
+    box-shadow:0 0 10px var(--teal);
+}
+
+.scp-card h3{
+    font-family:var(--font-display);
+    font-weight:600;
+    color:var(--text);
+    margin-bottom:10px;
+    font-size:1.35rem;
+    letter-spacing:1px;
+}
+
+.scp-card p{
+    margin-bottom:14px;
+    color:var(--text-muted);
+    font-size:0.95rem;
+}
+
+.scp-card a{
+    display:inline-block;
+    background:transparent;
+    color:var(--teal);
+    text-decoration:none;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding:9px 16px;
+    border:1px solid var(--teal);
+    border-radius:3px;
+    transition:0.2s;
+}
+
+.scp-card a:hover{
+    background:var(--teal);
+    color:var(--bg);
+    box-shadow:0 0 12px rgba(63,184,175,0.5);
+}
+
+/* STATUS PILL (object class indicator light) */
+.stamp{
+    position:absolute;
+    top:18px;
+    right:18px;
+    font-family:var(--font-mono);
+    font-weight:600;
+    font-size:0.65rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    padding:5px 12px;
+    border-radius:20px;
+    background:var(--surface-alt);
+    border:1px solid currentColor;
+    box-shadow:0 0 8px currentColor;
+}
+
+/* ==========================================
+   SCP ARTICLE PAGE
+========================================== */
+
+.scp-document{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:40px;
+    position:relative;
+}
+
+.scp-document h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    color:var(--text);
+    margin-bottom:8px;
+    letter-spacing:1px;
+}
+
+.scp-document h2{
+    font-family:var(--font-mono);
+    color:var(--amber);
+    margin-bottom:20px;
+    font-size:1rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.scp-document h3{
+    font-family:var(--font-display);
+    font-weight:600;
+    color:var(--teal);
+    margin-top:28px;
+    margin-bottom:15px;
+    border-bottom:1px solid var(--border);
+    padding-bottom:8px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    font-size:1.05rem;
+}
+
+.scp-document p{
+    margin-bottom:15px;
+}
+
+/* IMAGES */
+.scp-document img{
+    display:block;
+    max-width:100%;
+    margin:20px auto;
+    border:1px solid var(--border);
+    border-radius:4px;
+}
+
+/* CODE BLOCKS - terminal log style */
+.scp-document code{
+    display:block;
+    background:#080b0d;
+    border-left:3px solid var(--teal);
+    padding:14px 16px;
+    margin:10px 0;
+    white-space:pre-wrap;
+    color:var(--text-muted);
+    font-family:var(--font-mono);
+    font-size:0.88rem;
+    border-radius:0 4px 4px 0;
+}
+
+/* TABLES */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:20px 0;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:6px;
+    overflow:hidden;
+}
+
+table th{
+    background:var(--surface-alt);
+    color:var(--teal);
+    padding:12px;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    text-align:left;
+    border-bottom:2px solid var(--teal);
+}
+
+table td{
+    border:1px solid var(--border);
+    padding:12px;
+}
+
+table tr:nth-child(even){
+    background:var(--surface-alt);
+}
+
+table a{
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+/* BUTTONS */
+button{
+    background:var(--teal);
+    color:var(--bg);
+    border:none;
+    padding:11px 20px;
+    border-radius:4px;
+    cursor:pointer;
+    font-family:var(--font-mono);
+    font-weight:600;
+    font-size:0.8rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    transition:0.2s;
+}
+
+button:hover{
+    background:#55cdc3;
+    box-shadow:0 0 14px rgba(63,184,175,0.5);
+}
+
+button[type="button"]{
+    background:var(--surface-alt);
+    border:1px solid var(--border);
+    color:var(--text-muted);
+}
+
+button[type="button"]:hover{
+    background:var(--border);
+    color:var(--text);
+    box-shadow:none;
+}
+
+/* FORM STYLING */
+form{
+    background:var(--surface);
+    padding:30px;
+    border-radius:6px;
+    border:1px solid var(--border);
+}
+
+label{
+    display:block;
+    margin-top:16px;
+    margin-bottom:6px;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--amber);
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:11px;
+    border:1px solid var(--border);
+    border-radius:4px;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:0.95rem;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+    outline:2px solid var(--teal);
+    outline-offset:1px;
+    border-color:var(--teal);
+}
+
+textarea{
+    resize:vertical;
+}
+
+/* ALERT BOX */
+.alert{
+    background:#1a2730;
+    border-left:4px solid var(--teal);
+    padding:18px 20px;
+    margin:20px 0;
+    border-radius:4px;
+}
+
+/* FOOTER */
+footer{
+    margin-top:50px;
+    text-align:center;
+    background:var(--surface);
+    border-top:2px solid var(--teal);
+    padding:24px;
+    color:var(--text-muted);
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+}
+
+/* LINKS */
+a{
+    color:var(--teal);
+}
+
+a:hover{
+    color:var(--text);
+}
+
+/* FOCUS VISIBILITY (ACCESSIBILITY) */
+a:focus-visible,
+button:focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:2px;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:var(--bg);
+}
+
+::-webkit-scrollbar-thumb{
+    background:var(--teal);
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#55cdc3;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:768px){
+
+    header h1{
+        font-size:1.9rem;
+        letter-spacing:2px;
+    }
+
+    header::before{
+        font-size:0.6rem;
+        letter-spacing:1.5px;
+    }
+
+    nav a{
+        display:inline-block;
+        margin:3px 2px;
+        padding:9px 12px;
+        font-size:0.7rem;
+    }
+
+    .scp-document{
+        padding:22px;
+    }
+
+    .scp-grid{
+        grid-template-columns:1fr;
+    }
+
+    .stamp{
+        top:14px;
+        right:14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    *{
+        transition:none !important;
+    }
+}
+
+/* SCP CLASS COLORS */
+
+.safe{
+    color:var(--green);
+    font-weight:600;
+}
+
+.euclid{
+    color:var(--amber);
+    font-weight:600;
+}
+
+.keter{
+    color:var(--red);
+    font-weight:600;
+}
+
+.thaumiel{
+    color:var(--blue);
+    font-weight:600;
+}
+
+/* OPTIONAL FOUNDATION LOGO AREA */
+
+.logo{
+    width:120px;
+    display:block;
+    margin:0 auto 15px auto;
+}
